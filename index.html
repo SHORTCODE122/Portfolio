@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitle">SUJIT BISWAS | Cinematic Video Editor & Motion Designer</title>
-    <!-- Tailwind CSS -->
+    <title id="pageTitle">Arjun Verma | Cinematic Video Editor & Motion Designer</title>
+    <!-- Firebase Compat SDKs for Realtime Sync -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -125,7 +125,8 @@
         }
 
         /* Active Filter Pill */
-        .filter-btn.active {
+        .filter-btn.active,
+        .tpl-filter-btn.active {
             background: linear-gradient(135deg, #f59e0b, #ea580c);
             color: #09090b;
             font-weight: 700;
@@ -169,6 +170,7 @@
                 <!-- Desktop Links -->
                 <div class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
                     <a href="#portfolio" class="hover:text-amber-400 transition">Portfolio</a>
+                    <a href="#templates" class="hover:text-amber-400 transition">Templates</a>
                     <a href="#services" class="hover:text-amber-400 transition">Services</a>
                     <a href="#contact" class="hover:text-amber-400 transition">Contact</a>
                 </div>
@@ -197,6 +199,7 @@
         <!-- Mobile Navigation Drawer -->
         <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-zinc-950/95 backdrop-blur-xl px-4 py-3 space-y-1.5">
             <a href="#portfolio" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 hover:text-amber-400 transition">Portfolio</a>
+            <a href="#templates" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 hover:text-amber-400 transition">Templates</a>
             <a href="#services" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 hover:text-amber-400 transition">Services</a>
             <a href="#contact" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 hover:text-amber-400 transition">Contact</a>
         </div>
@@ -204,7 +207,7 @@
 
     <!-- Hero Section -->
     <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center lg:min-h-[520px]">
             <!-- Hero Left Content -->
             <div class="lg:col-span-7 text-center lg:text-left reveal active">
                 <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-6">
@@ -302,17 +305,18 @@
             </button>
         </div>
 
-        <!-- Category Filter Buttons -->
+        <!-- Category Filter Buttons (Synced dynamically with Instagram & custom categories) -->
         <div class="flex flex-wrap gap-2.5 mb-10 reveal" id="filterBar">
             <button onclick="filterProjects('All')" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/5 text-zinc-300 transition">All Videos</button>
             <button onclick="filterProjects('Reels / Shorts')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/5 text-zinc-300 transition">Reels / Shorts</button>
+            <button onclick="filterProjects('Instagram')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/5 text-zinc-300 transition">Instagram</button>
             <button onclick="filterProjects('YouTube Videos')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/5 text-zinc-300 transition">YouTube Videos</button>
             <button onclick="filterProjects('Commercial Ads')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/5 text-zinc-300 transition">Commercial Ads</button>
             <button onclick="filterProjects('Color Grading')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/5 text-zinc-300 transition">Color Grading</button>
         </div>
 
         <!-- Portfolio Grid -->
-        <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
         </div>
 
         <!-- Empty State -->
@@ -320,6 +324,43 @@
             <i class="fa-solid fa-video-slash text-4xl text-zinc-600 mb-3"></i>
             <h3 class="font-heading text-lg font-bold text-zinc-300">No videos in this category yet</h3>
             <p class="text-zinc-500 text-sm mt-1">Select another filter to view available edits.</p>
+        </div>
+    </section>
+
+    <!-- Templates & Graphic Designs Showcase Section -->
+    <section id="templates" class="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+            <div>
+                <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Ready-to-Use Assets</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold mt-2">
+                    <span id="templatesHeadingMain">Templates &</span> <span id="templatesHeadingAccent" class="text-amber-400">Designs</span>
+                </h2>
+                <p id="templatesSubtitle" class="text-zinc-400 text-sm sm:text-base mt-2 max-w-xl">Curated video editing templates, high-CTR thumbnail packs, and graphic design presets.</p>
+            </div>
+
+            <!-- Visible ONLY when Admin is unlocked -->
+            <button id="sectionAddTemplateBtn" onclick="openAdminModal('templates')" class="hidden self-start md:self-auto px-4 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-400 text-sm font-semibold items-center gap-2 transition">
+                <i class="fa-solid fa-plus"></i> Add Template
+            </button>
+        </div>
+
+        <!-- Template Filter Pills -->
+        <div class="flex flex-wrap gap-2.5 mb-10 reveal" id="templateFilterBar">
+            <button onclick="filterTemplates('All')" class="tpl-filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/5 text-zinc-300 transition">All Templates</button>
+            <button onclick="filterTemplates('Video Templates')" class="tpl-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/5 text-zinc-300 transition">Video Templates</button>
+            <button onclick="filterTemplates('Thumbnail Templates')" class="tpl-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/5 text-zinc-300 transition">Thumbnail Templates</button>
+            <button onclick="filterTemplates('Graphic Design')" class="tpl-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/5 text-zinc-300 transition">Graphic Design</button>
+        </div>
+
+        <!-- Templates Grid -->
+        <div id="templatesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch reveal">
+        </div>
+
+        <!-- Templates Empty State -->
+        <div id="templatesEmptyState" class="hidden text-center py-16 glass-card rounded-3xl">
+            <i class="fa-solid fa-layer-group text-4xl text-zinc-600 mb-3"></i>
+            <h3 class="font-heading text-lg font-bold text-zinc-300">No templates in this category yet</h3>
+            <p class="text-zinc-500 text-sm mt-1">Switch filters or add new templates in the Admin Panel.</p>
         </div>
     </section>
 
@@ -333,7 +374,7 @@
             <p id="servicesSubtitle" class="text-zinc-400 text-sm sm:text-base mt-3">High-impact post-production designed to boost audience retention, engagement, and conversions.</p>
         </div>
 
-        <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+        <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch reveal">
         </div>
     </section>
 
@@ -383,9 +424,11 @@
                         <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Project Type</label>
                         <select id="contactType" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 focus:border-amber-400 outline-none text-sm text-white transition">
                             <option value="Reels / Shorts">Reels / Shorts Editing</option>
+                            <option value="Instagram">Instagram Reel / Post</option>
                             <option value="YouTube Video">YouTube Long-Form Video</option>
                             <option value="Commercial Ad">Commercial / Brand Ad</option>
                             <option value="Color Grading">Color Grading & Motion</option>
+                            <option value="Templates & Designs">Templates & Graphic Designs</option>
                         </select>
                     </div>
                     <div>
@@ -434,12 +477,41 @@
                 </button>
             </div>
 
-            <div id="videoContainer" class="relative w-full aspect-video bg-black flex items-center justify-center">
+            <div class="p-2 sm:p-4 bg-black flex items-center justify-center">
+                <div id="videoContainer" class="relative w-full aspect-video max-h-[70vh] mx-auto bg-black rounded-2xl flex items-center justify-center overflow-hidden">
+                </div>
             </div>
 
             <div class="px-5 py-3.5 bg-zinc-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-zinc-400">
                 <p id="playerDesc" class="line-clamp-2"></p>
                 <span id="playerDuration" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-300 font-semibold"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEMPLATE / GRAPHIC DESIGN PREVIEW MODAL -->
+    <div id="templatePreviewModal" onclick="closeTemplatePreview()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-6">
+        <div onclick="event.stopPropagation()" class="relative w-full max-w-3xl bg-zinc-950 border border-white/15 rounded-3xl overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-zinc-900/70">
+                <div class="min-w-0 pr-3">
+                    <span id="tplModalCategory" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Template</span>
+                    <h3 id="tplModalTitle" class="font-heading font-bold text-base sm:text-lg text-white truncate">Template Title</h3>
+                </div>
+                <button onclick="closeTemplatePreview()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-red-500/80 text-white flex items-center justify-center transition shrink-0">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-4 bg-black flex items-center justify-center">
+                <div id="tplModalMedia" class="w-full max-h-[65vh] flex items-center justify-center overflow-hidden rounded-2xl"></div>
+            </div>
+            <div class="px-5 py-4 bg-zinc-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs text-zinc-400">
+                    <p id="tplModalDesc" class="mb-1"></p>
+                    <span id="tplModalMeta" class="text-amber-400 font-bold"></span>
+                </div>
+                <a id="tplModalActionLink" href="#" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-black font-bold text-xs sm:text-sm shrink-0 text-center transition hover:from-amber-400 hover:to-orange-500">
+                    <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i>Open Template Link
+                </a>
             </div>
         </div>
     </div>
@@ -503,8 +575,10 @@
 
             <div class="flex flex-wrap gap-1.5 px-5 py-3 border-b border-white/10 bg-zinc-900/40 text-xs">
                 <button type="button" onclick="switchAdminTab('videos')" data-tab="videos" class="admin-tab active px-3.5 py-2 rounded-xl bg-white/5 text-zinc-300 transition">Videos</button>
+                <button type="button" onclick="switchAdminTab('templates')" data-tab="templates" class="admin-tab px-3.5 py-2 rounded-xl bg-white/5 text-zinc-300 transition">Templates</button>
                 <button type="button" onclick="switchAdminTab('profile')" data-tab="profile" class="admin-tab px-3.5 py-2 rounded-xl bg-white/5 text-zinc-300 transition">Profile & Hero</button>
                 <button type="button" onclick="switchAdminTab('sections')" data-tab="sections" class="admin-tab px-3.5 py-2 rounded-xl bg-white/5 text-zinc-300 transition">Services & Stats</button>
+                <button type="button" onclick="switchAdminTab('colors')" data-tab="colors" class="admin-tab px-3.5 py-2 rounded-xl bg-white/5 text-zinc-300 transition">Colors</button>
                 <button type="button" onclick="switchAdminTab('contact')" data-tab="contact" class="admin-tab px-3.5 py-2 rounded-xl bg-white/5 text-zinc-300 transition">Contact & Footer</button>
                 <button type="button" onclick="switchAdminTab('security')" data-tab="security" class="admin-tab px-3.5 py-2 rounded-xl bg-white/5 text-zinc-300 transition">Security & Export</button>
             </div>
@@ -528,11 +602,22 @@
                                 <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Category *</label>
                                 <select id="pCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-amber-400 outline-none text-sm text-white">
                                     <option value="Reels / Shorts">Reels / Shorts</option>
+                                    <option value="Instagram">Instagram</option>
                                     <option value="YouTube Videos">YouTube Videos</option>
                                     <option value="Commercial Ads">Commercial Ads</option>
                                     <option value="Color Grading">Color Grading</option>
                                 </select>
                             </div>
+                        </div>
+
+                        <!-- Custom Categories Manager -->
+                        <div class="p-3 rounded-xl bg-black/40 border border-white/10 space-y-2">
+                            <label class="block text-[11px] font-semibold text-zinc-400">Custom Categories</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="newCustomCategoryInput" placeholder="e.g. Documentary, Music Video" class="flex-1 px-3 py-2 rounded-lg bg-black/60 border border-white/10 focus:border-amber-400 outline-none text-xs text-white">
+                                <button type="button" onclick="addCustomCategory()" class="px-3.5 py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-semibold transition">Add</button>
+                            </div>
+                            <div id="customCategoriesList" class="flex flex-wrap gap-1.5"></div>
                         </div>
 
                         <div class="grid sm:grid-cols-2 gap-3">
@@ -547,8 +632,8 @@
                         </div>
 
                         <div>
-                            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Video Link (YouTube, Google Drive, Vimeo or MP4 URL) *</label>
-                            <input type="text" id="pUrl" required placeholder="Paste YouTube, Google Drive share link, or MP4 link" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-amber-400 outline-none text-sm text-white">
+                            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Video Link (YouTube, Instagram, Facebook, Google Drive, Vimeo or MP4) *</label>
+                            <input type="text" id="pUrl" required placeholder="Paste YouTube, Instagram, Facebook, Google Drive, or MP4 link" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-amber-400 outline-none text-sm text-white">
                         </div>
 
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -576,7 +661,77 @@
                     </div>
                 </div>
 
-                <!-- TAB 2: PROFILE & HERO -->
+                <!-- TAB 2: TEMPLATES & GRAPHIC DESIGNS -->
+                <div id="tab-templates" class="admin-tab-panel hidden space-y-6">
+                    <form id="templateForm" onsubmit="saveTemplateItem(event)" class="space-y-4 bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+                        <input type="hidden" id="editTemplateId" value="">
+                        <div class="flex items-center justify-between">
+                            <h4 id="tplFormHeading" class="font-heading font-bold text-sm text-amber-400">Add Video / Thumbnail / Graphic Design Template</h4>
+                            <button type="button" id="cancelTplEditBtn" onclick="resetTemplateForm()" class="hidden text-xs text-zinc-400 hover:text-white">Cancel Edit</button>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Template Title *</label>
+                                <input type="text" id="tTitle" required placeholder="e.g. MrBeast Thumbnail Pack PSD" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-amber-400 outline-none text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Type *</label>
+                                <select id="tCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-amber-400 outline-none text-sm text-white">
+                                    <option value="Video Templates">Video Templates</option>
+                                    <option value="Thumbnail Templates">Thumbnail Templates</option>
+                                    <option value="Graphic Design">Graphic Design</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Format / Software</label>
+                                <input type="text" id="tFormat" placeholder="PRPROJ / PSD / Canva" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-amber-400 outline-none text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Price / Badge</label>
+                                <input type="text" id="tPrice" placeholder="Free or $19" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-amber-400 outline-none text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Preview Image (Drive or URL)</label>
+                                <input type="text" id="tThumb" placeholder="Drive link or image URL" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-amber-400 outline-none text-sm text-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Download / Preview Link *</label>
+                            <input type="text" id="tUrl" required placeholder="Google Drive, Gumroad, Behance, or Video link" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-amber-400 outline-none text-sm text-white">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Short Description</label>
+                            <textarea id="tDesc" rows="2" placeholder="Layers included, resolution, usage notes..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-amber-400 outline-none text-sm text-white"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span id="tplSubmitBtnText">Save Template</span>
+                        </button>
+                    </form>
+
+                    <form onsubmit="saveTemplateSectionHeadings(event)" class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-3">
+                        <h4 class="font-heading font-bold text-sm text-amber-400">Templates Section Titles</h4>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <input type="text" id="cfgTplTitle" placeholder="Templates Heading" class="px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-sm text-white">
+                            <input type="text" id="cfgTplSub" placeholder="Templates Subtitle" class="px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-sm text-white">
+                        </div>
+                        <button type="submit" class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition">Save Templates Heading</button>
+                    </form>
+
+                    <div>
+                        <h4 class="font-heading font-bold text-sm text-zinc-300 mb-3">Listed Templates (<span id="templateCount">0</span>)</h4>
+                        <div id="adminTemplateList" class="space-y-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: PROFILE & HERO -->
                 <div id="tab-profile" class="admin-tab-panel hidden space-y-4">
                     <form onsubmit="saveProfileHeroSettings(event)" class="space-y-4 bg-white/[0.03] border border-white/10 rounded-2xl p-4">
                         <h4 class="font-heading font-bold text-sm text-amber-400">Profile Image & Brand Identity</h4>
@@ -678,7 +833,7 @@
                     </form>
                 </div>
 
-                <!-- TAB 3: SERVICES & STATS -->
+                <!-- TAB 4: SERVICES & STATS -->
                 <div id="tab-sections" class="admin-tab-panel hidden space-y-6">
                     <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-3">
                         <div class="flex items-center justify-between">
@@ -690,7 +845,7 @@
                     </div>
 
                     <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-4">
-                        <h4 class="font-heading font-bold text-sm text-amber-400">Editing Services (Add / Edit / Delete)</h4>
+                        <h4 class="font-heading font-bold text-sm text-amber-400">Editing Services (FontAwesome + Custom Icon URL/Upload)</h4>
                         <form id="serviceForm" onsubmit="saveServiceItem(event)" class="space-y-3 bg-black/40 p-3.5 rounded-xl border border-white/10">
                             <input type="hidden" id="editServiceIndex" value="-1">
                             <div class="grid sm:grid-cols-2 gap-2.5">
@@ -703,6 +858,16 @@
                                     <option value="fa-film">Film Reel</option>
                                     <option value="fa-bolt">Bolt (Fast Turnaround)</option>
                                 </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="block text-[11px] font-semibold text-zinc-400">Custom Icon Image URL (Google Drive or PNG/SVG) or Upload</label>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input type="text" id="srvCustomIcon" placeholder="Optional custom icon URL (overrides FontAwesome)" class="flex-1 px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white">
+                                    <label class="cursor-pointer px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-semibold text-center shrink-0">
+                                        <i class="fa-solid fa-upload mr-1"></i> Upload Icon
+                                        <input type="file" accept="image/*" onchange="handleServiceIconUpload(event)" class="hidden">
+                                    </label>
+                                </div>
                             </div>
                             <textarea id="srvDesc" rows="2" required placeholder="Service short description..." class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-sm text-white"></textarea>
                             <div class="flex gap-2">
@@ -725,7 +890,75 @@
                     </form>
                 </div>
 
-                <!-- TAB 4: CONTACT & FOOTER -->
+                <!-- TAB 5: PER-TEXT COLORS -->
+                <div id="tab-colors" class="admin-tab-panel hidden space-y-4">
+                    <form onsubmit="saveTextColors(event)" class="space-y-4 bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-heading font-bold text-sm text-amber-400">Per-Text Color Customizer</h4>
+                                <p class="text-[11px] text-zinc-400">Customize individual text colors across the website.</p>
+                            </div>
+                            <button type="button" onclick="resetTextColors()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-zinc-200 text-xs font-semibold">Reset Defaults</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+                                <span class="text-zinc-300 font-medium">Brand Accent</span>
+                                <input type="color" id="clrBrandAccent" class="w-10 h-7 rounded cursor-pointer bg-transparent border-0">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+                                <span class="text-zinc-300 font-medium">Hero Badge Text</span>
+                                <input type="color" id="clrHeroBadge" class="w-10 h-7 rounded cursor-pointer bg-transparent border-0">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+                                <span class="text-zinc-300 font-medium">Hero Greeting</span>
+                                <input type="color" id="clrHeroGreeting" class="w-10 h-7 rounded cursor-pointer bg-transparent border-0">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+                                <span class="text-zinc-300 font-medium">Hero Name</span>
+                                <input type="color" id="clrHeroName" class="w-10 h-7 rounded cursor-pointer bg-transparent border-0">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+                                <span class="text-zinc-300 font-medium">Typing Roles</span>
+                                <input type="color" id="clrTypingText" class="w-10 h-7 rounded cursor-pointer bg-transparent border-0">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+                                <span class="text-zinc-300 font-medium">Hero Bio</span>
+                                <input type="color" id="clrHeroBio" class="w-10 h-7 rounded cursor-pointer bg-transparent border-0">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+                                <span class="text-zinc-300 font-medium">Section Headings</span>
+                                <input type="color" id="clrSectionHeading" class="w-10 h-7 rounded cursor-pointer bg-transparent border-0">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+                                <span class="text-zinc-300 font-medium">Section Accents</span>
+                                <input type="color" id="clrSectionAccent" class="w-10 h-7 rounded cursor-pointer bg-transparent border-0">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+                                <span class="text-zinc-300 font-medium">Card Titles</span>
+                                <input type="color" id="clrCardTitle" class="w-10 h-7 rounded cursor-pointer bg-transparent border-0">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+                                <span class="text-zinc-300 font-medium">Card Descriptions</span>
+                                <input type="color" id="clrCardDesc" class="w-10 h-7 rounded cursor-pointer bg-transparent border-0">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+                                <span class="text-zinc-300 font-medium">Contact Email Text</span>
+                                <input type="color" id="clrContactEmail" class="w-10 h-7 rounded cursor-pointer bg-transparent border-0">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+                                <span class="text-zinc-300 font-medium">Footer Text</span>
+                                <input type="color" id="clrFooterText" class="w-10 h-7 rounded cursor-pointer bg-transparent border-0">
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm transition">
+                            Save Text Colors
+                        </button>
+                    </form>
+                </div>
+
+                <!-- TAB 6: CONTACT & FOOTER -->
                 <div id="tab-contact" class="admin-tab-panel hidden space-y-4">
                     <form onsubmit="saveContactFooterSettings(event)" class="space-y-3 bg-white/[0.03] border border-white/10 rounded-2xl p-4">
                         <h4 class="font-heading font-bold text-sm text-amber-400">Contact Details & Footer Text</h4>
@@ -771,7 +1004,7 @@
                     </form>
                 </div>
 
-                <!-- TAB 5: SECURITY & CLIENT EXPORT -->
+                <!-- TAB 7: SECURITY & CLIENT EXPORT -->
                 <div id="tab-security" class="admin-tab-panel hidden space-y-5">
                     <form onsubmit="changeAdminPin(event)" class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-3">
                         <h4 class="font-heading font-bold text-sm text-amber-400">Change Owner Admin PIN</h4>
@@ -785,7 +1018,7 @@
                     <div class="bg-gradient-to-br from-amber-500/10 to-orange-600/10 border border-amber-500/30 rounded-2xl p-5 text-center space-y-3">
                         <h4 class="font-heading font-bold text-base text-white">Export Updated File for Clients</h4>
                         <p class="text-xs text-zinc-300 leading-relaxed">
-                            Downloads a standalone <strong>.html</strong> file containing all your edited texts, profile photo, services, and videos. The Admin Panel stays <strong>completely hidden & locked</strong> when your client opens it.
+                            Downloads a standalone <strong>.html</strong> file containing all your edited texts, profile photo, services, templates, colors, and videos. The Admin Panel stays <strong>completely hidden & locked</strong> when your client opens it.
                         </p>
                         <button type="button" onclick="downloadStandaloneHTML()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-black font-bold text-sm flex items-center justify-center gap-2 shadow-lg">
                             <i class="fa-solid fa-download"></i> Download Client-Ready Portfolio (.html)
@@ -808,7 +1041,8 @@
     <!-- EMBEDDED SITE DATA -->
     <script id="portfolio-data-script">
         window.EMBEDDED_SITE_CONFIG = {
-            dataVersion: "v1-initial",
+            dataVersion: "v2-templates-colors",
+            customCategories: [],
             pinHash: "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
             pageTitle: "Arjun Verma | Cinematic Video Editor & Motion Designer",
             brandFirst: "FRAME",
@@ -839,14 +1073,62 @@
             ],
             portfolioHeading: "Featured Projects",
             portfolioSub: "Click any video card to preview it in the built-in cinema player.",
+            templatesHeading: "Templates & Designs",
+            templatesSub: "Curated video editing templates, high-CTR thumbnail packs, and graphic design presets.",
+            templates: [
+                {
+                    id: 'tpl-1',
+                    title: 'Retention Reels Motion Pack',
+                    category: 'Video Templates',
+                    format: 'MOGRT / AE',
+                    price: '$18',
+                    thumbnail: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=80',
+                    url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+                    description: 'Kinetic captions, smooth zoom transitions, and callout boxes for vertical edits.'
+                },
+                {
+                    id: 'tpl-2',
+                    title: 'High-CTR YouTube Thumbnail Kit',
+                    category: 'Thumbnail Templates',
+                    format: 'PSD / Canva',
+                    price: '$14',
+                    thumbnail: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80',
+                    url: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80',
+                    description: '25 layered 1280x720 thumbnail layouts with rim-light presets and bold typography.'
+                },
+                {
+                    id: 'tpl-3',
+                    title: 'Creator Brand Identity Deck',
+                    category: 'Graphic Design',
+                    format: 'FIG / AI',
+                    price: 'Free',
+                    thumbnail: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80',
+                    url: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=80',
+                    description: 'Social banners, lower-third cards, and color-coded brand guidelines.'
+                }
+            ],
             servicesHeading: "Editing Services",
             servicesSub: "High-impact post-production designed to boost audience retention, engagement, and conversions.",
             services: [
-                { icon: "fa-scissors", color: "amber", title: "Video Editing", desc: "Dynamic pacing, seamless cuts, storytelling structure, and engaging B-roll for YouTube & Reels." },
-                { icon: "fa-palette", color: "orange", title: "Color Grading", desc: "Cinematic film looks, accurate skin tones, mood matching, and LOG-to-Rec709 color workflows." },
-                { icon: "fa-wand-magic-sparkles", color: "purple", title: "Motion Graphics", desc: "Animated captions, lower thirds, logo reveals, transitions, and sleek visual effects." },
-                { icon: "fa-wave-square", color: "emerald", title: "Sound Design", desc: "Clean audio mixing, risers, whooshes, impact SFX, and copyright-safe background scoring." }
+                { icon: "fa-scissors", customIcon: "", color: "amber", title: "Video Editing", desc: "Dynamic pacing, seamless cuts, storytelling structure, and engaging B-roll for YouTube & Reels." },
+                { icon: "fa-palette", customIcon: "", color: "orange", title: "Color Grading", desc: "Cinematic film looks, accurate skin tones, mood matching, and LOG-to-Rec709 color workflows." },
+                { icon: "fa-wand-magic-sparkles", customIcon: "", color: "purple", title: "Motion Graphics", desc: "Animated captions, lower thirds, logo reveals, transitions, and sleek visual effects." },
+                { icon: "fa-wave-square", customIcon: "", color: "emerald", title: "Sound Design", desc: "Clean audio mixing, risers, whooshes, impact SFX, and copyright-safe background scoring." }
             ],
+            textColors: {
+                brandAccent: "#fbbf24",
+                heroBadge: "#fbbf24",
+                heroGreeting: "#f4f4f5",
+                heroName: "#f59e0b",
+                typingText: "#e4e4e7",
+                heroBio: "#a1a1aa",
+                sectionHeading: "#f4f4f5",
+                sectionAccent: "#fbbf24",
+                cardTitle: "#ffffff",
+                cardDesc: "#a1a1aa",
+                contactEmail: "#fbbf24",
+                footerText: "#71717a"
+            },
             contactHeading: "Ready to Level Up Your",
             contactAccent: "Videos?",
             contactSub: "Send me your raw footage or idea. I deliver high-quality edits with fast turnaround times.",
@@ -901,6 +1183,7 @@
         const PROJECTS_KEY = 'framecraft_video_projects_v2';
         const CONFIG_KEY = 'framecraft_site_config_v2';
         const SESSION_UNLOCK_KEY = 'framecraft_admin_unlocked';
+        const DEFAULT_CATEGORIES = ['Reels / Shorts', 'Instagram', 'YouTube Videos', 'Commercial Ads', 'Color Grading'];
 
         // Firebase Realtime Database Config
         const FIREBASE_CONFIG = {
@@ -911,6 +1194,15 @@
 
         let portfolioDB = null;
         let isApplyingRemoteSync = false;
+        let projects = [];
+        let siteConfig = {};
+        let currentFilter = 'All';
+        let currentTemplateFilter = 'All';
+        let localVideoObjectUrl = null;
+        let typingTimer = null;
+        let secretTapCount = 0;
+        let secretTapReset = null;
+        let pendingConfirmCallback = null;
 
         function initFirebaseSync() {
             try {
@@ -926,7 +1218,12 @@
 
                         isApplyingRemoteSync = true;
                         if (data.config) {
-                            siteConfig = { ...JSON.parse(JSON.stringify(window.EMBEDDED_SITE_CONFIG)), ...data.config };
+                            const baseCfg = JSON.parse(JSON.stringify(window.EMBEDDED_SITE_CONFIG));
+                            siteConfig = {
+                                ...baseCfg,
+                                ...data.config,
+                                textColors: { ...baseCfg.textColors, ...(data.config.textColors || {}) }
+                            };
                         }
                         if (Array.isArray(data.projects)) {
                             projects = data.projects;
@@ -938,12 +1235,16 @@
                         } catch (e) {}
 
                         applySiteConfig();
+                        syncCategoryControls();
                         renderPortfolio();
+                        renderTemplates();
                         if (isAdminUnlocked()) {
                             populateAdminForms();
                             renderAdminList();
+                            renderAdminTemplates();
                             renderAdminStats();
                             renderAdminServices();
+                            renderCustomCategoriesManager();
                         }
                         isApplyingRemoteSync = false;
                     });
@@ -952,15 +1253,6 @@
                 console.warn("Firebase sync fallback to localStorage:", e);
             }
         }
-
-        let projects = [];
-        let siteConfig = {};
-        let currentFilter = 'All';
-        let localVideoObjectUrl = null;
-        let typingTimer = null;
-        let secretTapCount = 0;
-        let secretTapReset = null;
-        let pendingConfirmCallback = null;
 
         function toggleMobileMenu() {
             const menu = document.getElementById('mobileMenu');
@@ -1045,7 +1337,9 @@
         document.addEventListener('DOMContentLoaded', () => {
             loadAllData();
             applySiteConfig();
+            syncCategoryControls();
             renderPortfolio();
+            renderTemplates();
             updateAdminVisibility();
             initScrollReveal();
             setupSecretTriggers();
@@ -1067,7 +1361,13 @@
 
                 if (savedCfgRaw) {
                     const parsedCfg = JSON.parse(savedCfgRaw);
-                    siteConfig = { ...embeddedCfg, ...parsedCfg };
+                    siteConfig = {
+                        ...embeddedCfg,
+                        ...parsedCfg,
+                        textColors: { ...embeddedCfg.textColors, ...(parsedCfg.textColors || {}) }
+                    };
+                    if (!Array.isArray(siteConfig.customCategories)) siteConfig.customCategories = [];
+                    if (!Array.isArray(siteConfig.templates)) siteConfig.templates = embeddedCfg.templates || [];
                     projects = savedProjRaw ? JSON.parse(savedProjRaw) : embeddedProj;
                     return;
                 }
@@ -1096,6 +1396,83 @@
             }
         }
 
+        function getAllCategories() {
+            const custom = Array.isArray(siteConfig.customCategories) ? siteConfig.customCategories : [];
+            return [...DEFAULT_CATEGORIES, ...custom.filter(c => !DEFAULT_CATEGORIES.includes(c))];
+        }
+
+        function syncCategoryControls() {
+            const allCats = getAllCategories();
+            const filterBar = document.getElementById('filterBar');
+            if (filterBar) {
+                const buttons = [
+                    `<button onclick="filterProjects('All')" class="filter-btn ${currentFilter === 'All' ? 'active' : ''} px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/5 text-zinc-300 transition">All Videos</button>`,
+                    ...allCats.map(cat => `<button onclick="filterProjects('${escapeHtml(cat)}')" class="filter-btn ${currentFilter === cat ? 'active' : ''} px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/5 text-zinc-300 transition">${escapeHtml(cat)}</button>`)
+                ];
+                filterBar.innerHTML = buttons.join('');
+            }
+
+            const select = document.getElementById('pCategory');
+            if (select) {
+                const currentVal = select.value;
+                select.innerHTML = allCats.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('');
+                if (currentVal && allCats.includes(currentVal)) {
+                    select.value = currentVal;
+                }
+            }
+            renderCustomCategoriesManager();
+        }
+
+        function renderCustomCategoriesManager() {
+            const wrap = document.getElementById('customCategoriesList');
+            if (!wrap) return;
+            const custom = Array.isArray(siteConfig.customCategories) ? siteConfig.customCategories : [];
+            if (!custom.length) {
+                wrap.innerHTML = `<span class="text-[11px] text-zinc-500">No custom categories yet.</span>`;
+                return;
+            }
+            wrap.innerHTML = custom.map((cat, idx) => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-semibold">
+                    ${escapeHtml(cat)}
+                    <button type="button" onclick="removeCustomCategory(${idx})" class="hover:text-red-300" title="Remove category">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </span>
+            `).join('');
+        }
+
+        function addCustomCategory() {
+            if (!isAdminUnlocked()) return;
+            const input = document.getElementById('newCustomCategoryInput');
+            const name = (input.value || '').trim();
+            if (!name) return;
+            siteConfig.customCategories = Array.isArray(siteConfig.customCategories) ? siteConfig.customCategories : [];
+            if (DEFAULT_CATEGORIES.includes(name) || siteConfig.customCategories.includes(name)) {
+                showToast('Category already exists.');
+                return;
+            }
+            siteConfig.customCategories.push(name);
+            input.value = '';
+            persistAllData();
+            syncCategoryControls();
+            const select = document.getElementById('pCategory');
+            if (select) select.value = name;
+            showToast('Custom category added!');
+        }
+
+        function removeCustomCategory(idx) {
+            if (!isAdminUnlocked()) return;
+            const custom = Array.isArray(siteConfig.customCategories) ? siteConfig.customCategories : [];
+            const removed = custom[idx];
+            custom.splice(idx, 1);
+            siteConfig.customCategories = custom;
+            if (currentFilter === removed) currentFilter = 'All';
+            persistAllData();
+            syncCategoryControls();
+            renderPortfolio();
+            showToast('Custom category removed.');
+        }
+
         function askConfirmation(title, message, onConfirm) {
             document.getElementById('confirmTitle').textContent = title;
             document.getElementById('confirmMessage').textContent = message;
@@ -1118,6 +1495,42 @@
             }
             closeConfirmModal();
         });
+
+        function applyTextColors() {
+            const c = { ...window.EMBEDDED_SITE_CONFIG.textColors, ...(siteConfig.textColors || {}) };
+            const setColor = (id, val, useGradientClear = false) => {
+                const el = document.getElementById(id);
+                if (!el || !val) return;
+                if (useGradientClear) {
+                    el.classList.remove('text-transparent', 'bg-clip-text', 'bg-gradient-to-r', 'from-amber-300', 'via-amber-500', 'to-orange-500');
+                }
+                el.style.color = val;
+            };
+            setColor('navBrandAccent', c.brandAccent);
+            setColor('heroBadgeWrapper', c.heroBadge);
+            setColor('heroGreeting', c.heroGreeting);
+            setColor('heroName', c.heroName, true);
+            setColor('typingText', c.typingText);
+            setColor('heroBio', c.heroBio);
+            setColor('portfolioHeadingMain', c.sectionHeading);
+            setColor('templatesHeadingMain', c.sectionHeading);
+            setColor('servicesHeadingMain', c.sectionHeading);
+            setColor('contactHeadingMain', c.sectionHeading);
+            setColor('portfolioHeadingAccent', c.sectionAccent);
+            setColor('templatesHeadingAccent', c.sectionAccent);
+            setColor('servicesHeadingAccent', c.sectionAccent);
+            setColor('contactHeadingAccent', c.sectionAccent);
+            setColor('contactEmailDisplay', c.contactEmail);
+            const footerEl = document.querySelector('footer');
+            if (footerEl && c.footerText) footerEl.style.color = c.footerText;
+
+            document.querySelectorAll('#portfolioGrid article h3, #templatesGrid article h3, #servicesGrid h3').forEach(el => {
+                if (c.cardTitle) el.style.color = c.cardTitle;
+            });
+            document.querySelectorAll('#portfolioGrid article p, #templatesGrid article p, #servicesGrid p').forEach(el => {
+                if (c.cardDesc) el.style.color = c.cardDesc;
+            });
+        }
 
         function applySiteConfig() {
             document.title = siteConfig.pageTitle;
@@ -1175,6 +1588,11 @@
             document.getElementById('portfolioHeadingAccent').textContent = pParts.accent;
             document.getElementById('portfolioSubtitle').textContent = siteConfig.portfolioSub;
 
+            const tParts = splitHeading(siteConfig.templatesHeading || 'Templates & Designs');
+            document.getElementById('templatesHeadingMain').textContent = tParts.main;
+            document.getElementById('templatesHeadingAccent').textContent = tParts.accent;
+            document.getElementById('templatesSubtitle').textContent = siteConfig.templatesSub || '';
+
             const sParts = splitHeading(siteConfig.servicesHeading);
             document.getElementById('servicesHeadingMain').textContent = sParts.main;
             document.getElementById('servicesHeadingAccent').textContent = sParts.accent;
@@ -1190,12 +1608,18 @@
             document.getElementById('servicesGrid').innerHTML = (siteConfig.services || []).map((srv, i) => {
                 const cKey = srv.color || paletteKeys[i % paletteKeys.length];
                 const badgeStyle = colorMap[cKey] || colorMap.amber;
+                const customIconUrl = normalizeImageUrl(srv.customIcon);
+                const iconHtml = customIconUrl
+                    ? `<img src="${escapeHtml(customIconUrl)}" alt="${escapeHtml(srv.title)}" onerror="this.outerHTML='<i class=\\'fa-solid ${escapeHtml(srv.icon || 'fa-scissors')}\\'></i>'" class="w-7 h-7 object-contain rounded-lg">`
+                    : `<i class="fa-solid ${escapeHtml(srv.icon || 'fa-scissors')}"></i>`;
                 return `
-                <div class="glass-card rounded-3xl p-6">
-                    <div class="w-12 h-12 rounded-2xl ${badgeStyle} border flex items-center justify-center text-xl mb-5">
-                        <i class="fa-solid ${escapeHtml(srv.icon || 'fa-scissors')}"></i>
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl ${badgeStyle} border flex items-center justify-center text-xl mb-5 overflow-hidden">
+                            ${iconHtml}
+                        </div>
+                        <h3 class="font-heading font-bold text-lg mb-2">${escapeHtml(srv.title)}</h3>
                     </div>
-                    <h3 class="font-heading font-bold text-lg mb-2">${escapeHtml(srv.title)}</h3>
                     <p class="text-zinc-400 text-sm leading-relaxed">${escapeHtml(srv.desc)}</p>
                 </div>`;
             }).join('');
@@ -1211,6 +1635,7 @@
             document.getElementById('footerBrandText').textContent = siteConfig.footerBrand;
             document.getElementById('footerTagline').textContent = siteConfig.footerTagline;
 
+            applyTextColors();
             initTypingEffect();
         }
 
@@ -1229,6 +1654,7 @@
                 }
                 if (e.key === 'Escape') {
                     closePlayerModal();
+                    closeTemplatePreview();
                     closeAdminModal();
                     closePinModal();
                     closeConfirmModal();
@@ -1301,6 +1727,7 @@
             const navAdmin = document.getElementById('navAdminBtn');
             const navLock = document.getElementById('navLockBtn');
             const secAdd = document.getElementById('sectionAddVideoBtn');
+            const secTpl = document.getElementById('sectionAddTemplateBtn');
 
             if (unlocked) {
                 navAdmin.classList.remove('hidden');
@@ -1309,6 +1736,8 @@
                 navLock.classList.add('flex');
                 secAdd.classList.remove('hidden');
                 secAdd.classList.add('flex');
+                secTpl.classList.remove('hidden');
+                secTpl.classList.add('flex');
             } else {
                 navAdmin.classList.add('hidden');
                 navAdmin.classList.remove('flex');
@@ -1316,25 +1745,74 @@
                 navLock.classList.remove('flex');
                 secAdd.classList.add('hidden');
                 secAdd.classList.remove('flex');
+                secTpl.classList.add('hidden');
+                secTpl.classList.remove('flex');
             }
         }
 
         function parseVideoSource(url) {
             const safeUrl = sanitizeUrl(url, true);
-            if (!safeUrl) return { type: 'mp4', src: '' };
+            if (!safeUrl) return { type: 'mp4', src: '', isDrive: false, isPortrait: false };
 
-            if (safeUrl.startsWith('blob:')) return { type: 'mp4', src: safeUrl };
+            if (safeUrl.startsWith('blob:')) {
+                return { type: 'mp4', src: safeUrl, isDrive: false, isPortrait: false };
+            }
 
             const ytMatch = safeUrl.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            if (ytMatch) return { type: 'iframe', src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0` };
+            if (ytMatch) {
+                const isShorts = /youtube\.com\/shorts\//.test(safeUrl);
+                return {
+                    type: 'iframe',
+                    src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`,
+                    isDrive: false,
+                    isPortrait: isShorts
+                };
+            }
 
-            const gdMatch = safeUrl.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([a-zA-Z0-9_-]+)/);
-            if (gdMatch) return { type: 'iframe', src: `https://drive.google.com/file/d/${gdMatch[1]}/preview` };
+            const gdMatch = safeUrl.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([a-zA-Z0-9_-]+)/);
+            if (gdMatch) {
+                return {
+                    type: 'iframe',
+                    src: `https://drive.google.com/file/d/${gdMatch[1]}/preview`,
+                    isDrive: true,
+                    isPortrait: false
+                };
+            }
+
+            const igMatch = safeUrl.match(/instagram\.com\/(?:reels?|p|tv)\/([a-zA-Z0-9_-]+)/);
+            if (igMatch) {
+                const igType = /instagram\.com\/reels?\//.test(safeUrl) ? 'reel' : 'p';
+                return {
+                    type: 'iframe',
+                    src: `https://www.instagram.com/${igType}/${igMatch[1]}/embed/`,
+                    isDrive: false,
+                    isPortrait: true
+                };
+            }
+
+            const fbMatch = safeUrl.match(/(?:facebook\.com\/(?:reel\/|watch\/?\?v=|.*\/videos\/)|fb\.watch\/)([a-zA-Z0-9_.-]+)/);
+            if (fbMatch) {
+                const encoded = encodeURIComponent(safeUrl);
+                const isFbReel = /facebook\.com\/reel\//.test(safeUrl);
+                return {
+                    type: 'iframe',
+                    src: `https://www.facebook.com/plugins/video.php?href=${encoded}&show_text=false&autoplay=true`,
+                    isDrive: false,
+                    isPortrait: isFbReel
+                };
+            }
 
             const vimeoMatch = safeUrl.match(/vimeo\.com\/(\d+)/);
-            if (vimeoMatch) return { type: 'iframe', src: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1` };
+            if (vimeoMatch) {
+                return {
+                    type: 'iframe',
+                    src: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`,
+                    isDrive: false,
+                    isPortrait: false
+                };
+            }
 
-            return { type: 'mp4', src: safeUrl };
+            return { type: 'mp4', src: safeUrl, isDrive: false, isPortrait: false };
         }
 
         function renderPortfolio() {
@@ -1352,8 +1830,8 @@
             grid.innerHTML = filtered.map((p) => {
                 const thumb = normalizeImageUrl(p.thumbnail) || 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=80';
                 return `
-                <article class="glass-card rounded-3xl overflow-hidden group cursor-pointer flex flex-col" onclick="openPlayerModal('${p.id}')">
-                    <div class="relative aspect-video bg-zinc-900 overflow-hidden">
+                <article class="glass-card rounded-3xl overflow-hidden group cursor-pointer flex flex-col h-full" onclick="openPlayerModal('${p.id}')">
+                    <div class="relative aspect-video bg-zinc-900 overflow-hidden shrink-0">
                         <img src="${escapeHtml(thumb)}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.src='https://placehold.co/800x450/18181b/f59e0b?text=Video+Preview'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-between p-3.5">
                             <div class="flex items-center justify-between">
@@ -1370,7 +1848,7 @@
                             <div></div>
                         </div>
                     </div>
-                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between min-h-[124px]">
                         <div>
                             <h3 class="font-heading font-bold text-base sm:text-lg text-white group-hover:text-amber-400 transition line-clamp-1">${escapeHtml(p.title)}</h3>
                             <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 line-clamp-2">${escapeHtml(p.description || 'Click to watch full video edit in cinema mode.')}</p>
@@ -1382,6 +1860,7 @@
                     </div>
                 </article>`;
             }).join('');
+            applyTextColors();
         }
 
         function filterProjects(category) {
@@ -1390,6 +1869,101 @@
                 btn.classList.toggle('active', btn.textContent.trim() === (category === 'All' ? 'All Videos' : category));
             });
             renderPortfolio();
+        }
+
+        function filterTemplates(category) {
+            currentTemplateFilter = category;
+            document.querySelectorAll('.tpl-filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.trim() === (category === 'All' ? 'All Templates' : category));
+            });
+            renderTemplates();
+        }
+
+        function renderTemplates() {
+            const grid = document.getElementById('templatesGrid');
+            const empty = document.getElementById('templatesEmptyState');
+            if (!grid || !empty) return;
+            const list = Array.isArray(siteConfig.templates) ? siteConfig.templates : [];
+            const filtered = currentTemplateFilter === 'All'
+                ? list
+                : list.filter(t => t.category === currentTemplateFilter);
+
+            if (!filtered.length) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            grid.innerHTML = filtered.map(tpl => {
+                const thumb = normalizeImageUrl(tpl.thumbnail) || 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80';
+                return `
+                <article class="glass-card rounded-3xl overflow-hidden group cursor-pointer flex flex-col h-full" onclick="openTemplatePreview('${tpl.id}')">
+                    <div class="relative aspect-video bg-zinc-900 overflow-hidden shrink-0">
+                        <img src="${escapeHtml(thumb)}" alt="${escapeHtml(tpl.title)}" loading="lazy" onerror="this.src='https://placehold.co/800x450/18181b/f59e0b?text=Template'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex flex-col justify-between p-3.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md text-[10px] font-bold uppercase tracking-wider text-amber-400 border border-amber-400/25">
+                                    ${escapeHtml(tpl.category)}
+                                </span>
+                                ${tpl.price ? `<span class="px-2.5 py-0.5 rounded-md bg-amber-500 text-black text-[11px] font-extrabold">${escapeHtml(tpl.price)}</span>` : ''}
+                            </div>
+                            <div class="flex items-end justify-between">
+                                ${tpl.format ? `<span class="px-2 py-0.5 rounded bg-black/70 text-[10px] font-semibold text-zinc-200 border border-white/10">${escapeHtml(tpl.format)}</span>` : '<span></span>'}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between min-h-[124px]">
+                        <div>
+                            <h3 class="font-heading font-bold text-base sm:text-lg text-white group-hover:text-amber-400 transition line-clamp-1">${escapeHtml(tpl.title)}</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 line-clamp-2">${escapeHtml(tpl.description || 'Click to inspect preview and open template link.')}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs font-semibold text-amber-400">
+                            <span>Inspect Template</span>
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+            applyTextColors();
+        }
+
+        function openTemplatePreview(tplId) {
+            const tpl = (siteConfig.templates || []).find(t => t.id === tplId);
+            if (!tpl) return;
+            document.getElementById('tplModalCategory').textContent = tpl.category || 'Template';
+            document.getElementById('tplModalTitle').textContent = tpl.title || 'Template Preview';
+            document.getElementById('tplModalDesc').textContent = tpl.description || '';
+            const metaBits = [tpl.format, tpl.price].filter(Boolean).join(' • ');
+            document.getElementById('tplModalMeta').textContent = metaBits;
+
+            const safeAction = sanitizeUrl(tpl.url) || '#';
+            document.getElementById('tplModalActionLink').href = safeAction;
+
+            const media = document.getElementById('tplModalMedia');
+            const isVideoUrl = /\.(mp4|webm|mov)(\?|$)/i.test(safeAction) || /youtube\.com|youtu\.be|vimeo\.com|instagram\.com|facebook\.com/i.test(safeAction);
+            if (isVideoUrl && tpl.category === 'Video Templates') {
+                const src = parseVideoSource(safeAction);
+                media.innerHTML = src.type === 'iframe'
+                    ? `<iframe src="${src.src}" class="w-full aspect-video max-h-[60vh] border-0 rounded-2xl" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+                    : `<video src="${src.src}" class="w-full max-h-[60vh] object-contain rounded-2xl" controls autoplay playsinline></video>`;
+            } else {
+                const imgSrc = normalizeImageUrl(tpl.thumbnail) || normalizeImageUrl(safeAction) || 'https://placehold.co/900x506/18181b/f59e0b?text=Template';
+                media.innerHTML = `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(tpl.title)}" class="max-h-[60vh] w-auto object-contain rounded-2xl">`;
+            }
+
+            const modal = document.getElementById('templatePreviewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTemplatePreview() {
+            const modal = document.getElementById('templatePreviewModal');
+            if (!modal) return;
+            document.getElementById('tplModalMedia').innerHTML = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
         }
 
         function openPlayerModal(projectId) {
@@ -1403,9 +1977,20 @@
             document.getElementById('playerDuration').textContent = project.duration || 'HD Preview';
 
             const source = parseVideoSource(project.url);
-            container.innerHTML = source.type === 'iframe'
-                ? `<iframe src="${source.src}" class="w-full h-full border-0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
-                : `<video src="${source.src}" class="w-full h-full bg-black" controls autoplay playsinline></video>`;
+            const isPortraitCategory = ['Reels / Shorts', 'Instagram'].includes(project.category) || source.isPortrait;
+
+            container.className = isPortraitCategory
+                ? 'relative w-full max-w-[420px] aspect-[9/16] max-h-[70vh] mx-auto bg-black rounded-2xl flex items-center justify-center overflow-hidden'
+                : 'relative w-full aspect-video max-h-[70vh] mx-auto bg-black rounded-2xl flex items-center justify-center overflow-hidden';
+
+            if (source.type === 'iframe') {
+                const frameCls = source.isDrive
+                    ? 'w-full h-full max-h-[70vh] border-0 rounded-2xl'
+                    : 'w-full h-full border-0';
+                container.innerHTML = `<iframe src="${source.src}" class="${frameCls}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+            } else {
+                container.innerHTML = `<video src="${source.src}" class="w-full h-full max-h-[70vh] object-contain bg-black" controls autoplay playsinline></video>`;
+            }
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1429,8 +2014,10 @@
                 requestAdminAccess();
                 return;
             }
+            syncCategoryControls();
             populateAdminForms();
             renderAdminList();
+            renderAdminTemplates();
             renderAdminStats();
             renderAdminServices();
             switchAdminTab(defaultTab);
@@ -1479,8 +2066,24 @@
 
             document.getElementById('cfgPortTitle').value = siteConfig.portfolioHeading;
             document.getElementById('cfgPortSub').value = siteConfig.portfolioSub;
+            document.getElementById('cfgTplTitle').value = siteConfig.templatesHeading || 'Templates & Designs';
+            document.getElementById('cfgTplSub').value = siteConfig.templatesSub || '';
             document.getElementById('cfgSrvSectionTitle').value = siteConfig.servicesHeading;
             document.getElementById('cfgSrvSectionSub').value = siteConfig.servicesSub;
+
+            const tc = { ...window.EMBEDDED_SITE_CONFIG.textColors, ...(siteConfig.textColors || {}) };
+            document.getElementById('clrBrandAccent').value = tc.brandAccent;
+            document.getElementById('clrHeroBadge').value = tc.heroBadge;
+            document.getElementById('clrHeroGreeting').value = tc.heroGreeting;
+            document.getElementById('clrHeroName').value = tc.heroName;
+            document.getElementById('clrTypingText').value = tc.typingText;
+            document.getElementById('clrHeroBio').value = tc.heroBio;
+            document.getElementById('clrSectionHeading').value = tc.sectionHeading;
+            document.getElementById('clrSectionAccent').value = tc.sectionAccent;
+            document.getElementById('clrCardTitle').value = tc.cardTitle;
+            document.getElementById('clrCardDesc').value = tc.cardDesc;
+            document.getElementById('clrContactEmail').value = tc.contactEmail;
+            document.getElementById('clrFooterText').value = tc.footerText;
 
             document.getElementById('cfgContactHeading').value = siteConfig.contactHeading;
             document.getElementById('cfgContactAccent').value = siteConfig.contactAccent;
@@ -1490,6 +2093,37 @@
             document.getElementById('cfgEmail').value = siteConfig.email;
             document.getElementById('cfgFooterBrand').value = siteConfig.footerBrand;
             document.getElementById('cfgFooterTagline').value = siteConfig.footerTagline;
+        }
+
+        function saveTextColors(event) {
+            event.preventDefault();
+            if (!isAdminUnlocked()) return;
+            siteConfig.textColors = {
+                brandAccent: document.getElementById('clrBrandAccent').value,
+                heroBadge: document.getElementById('clrHeroBadge').value,
+                heroGreeting: document.getElementById('clrHeroGreeting').value,
+                heroName: document.getElementById('clrHeroName').value,
+                typingText: document.getElementById('clrTypingText').value,
+                heroBio: document.getElementById('clrHeroBio').value,
+                sectionHeading: document.getElementById('clrSectionHeading').value,
+                sectionAccent: document.getElementById('clrSectionAccent').value,
+                cardTitle: document.getElementById('clrCardTitle').value,
+                cardDesc: document.getElementById('clrCardDesc').value,
+                contactEmail: document.getElementById('clrContactEmail').value,
+                footerText: document.getElementById('clrFooterText').value
+            };
+            persistAllData();
+            applyTextColors();
+            showToast('Text colors updated!');
+        }
+
+        function resetTextColors() {
+            if (!isAdminUnlocked()) return;
+            siteConfig.textColors = { ...window.EMBEDDED_SITE_CONFIG.textColors };
+            persistAllData();
+            populateAdminForms();
+            applyTextColors();
+            showToast('Text colors reset to defaults.');
         }
 
         function handleProfilePhotoUpload(event) {
@@ -1511,6 +2145,29 @@
                     document.getElementById('cfgProfileImg').value = dataUrl;
                     document.getElementById('adminProfilePreview').src = dataUrl;
                     showToast('Profile photo ready! Click Save.');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleServiceIconUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 128;
+                    let w = img.width, h = img.height;
+                    if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+                    else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    document.getElementById('srvCustomIcon').value = canvas.toDataURL('image/png', 0.9);
+                    showToast('Custom icon ready!');
                 };
                 img.src = e.target.result;
             };
@@ -1592,7 +2249,7 @@
             list.innerHTML = (siteConfig.services || []).map((srv, idx) => `
                 <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-black/40 border border-white/10">
                     <div class="min-w-0">
-                        <div class="text-xs font-bold text-white truncate">${escapeHtml(srv.title)}</div>
+                        <div class="text-xs font-bold text-white truncate">${escapeHtml(srv.title)} ${srv.customIcon ? '<span class="text-amber-400">(Custom Icon)</span>' : ''}</div>
                         <div class="text-[11px] text-zinc-400 truncate">${escapeHtml(srv.desc)}</div>
                     </div>
                     <div class="flex gap-1.5 shrink-0">
@@ -1610,6 +2267,7 @@
             const item = {
                 title: document.getElementById('srvTitle').value.trim(),
                 icon: document.getElementById('srvIcon').value,
+                customIcon: document.getElementById('srvCustomIcon').value.trim(),
                 desc: document.getElementById('srvDesc').value.trim()
             };
             if (idx >= 0) siteConfig.services[idx] = { ...siteConfig.services[idx], ...item };
@@ -1628,6 +2286,7 @@
             document.getElementById('editServiceIndex').value = idx;
             document.getElementById('srvTitle').value = srv.title;
             document.getElementById('srvIcon').value = srv.icon || 'fa-scissors';
+            document.getElementById('srvCustomIcon').value = srv.customIcon || '';
             document.getElementById('srvDesc').value = srv.desc;
         }
 
@@ -1645,6 +2304,7 @@
         function resetServiceForm() {
             document.getElementById('serviceForm').reset();
             document.getElementById('editServiceIndex').value = '-1';
+            document.getElementById('srvCustomIcon').value = '';
         }
 
         function saveSectionHeadings(event) {
@@ -1657,6 +2317,109 @@
             persistAllData();
             applySiteConfig();
             showToast('Section headings updated!');
+        }
+
+        function saveTemplateSectionHeadings(event) {
+            event.preventDefault();
+            if (!isAdminUnlocked()) return;
+            siteConfig.templatesHeading = document.getElementById('cfgTplTitle').value.trim();
+            siteConfig.templatesSub = document.getElementById('cfgTplSub').value.trim();
+            persistAllData();
+            applySiteConfig();
+            showToast('Templates heading updated!');
+        }
+
+        function saveTemplateItem(event) {
+            event.preventDefault();
+            if (!isAdminUnlocked()) return;
+            siteConfig.templates = Array.isArray(siteConfig.templates) ? siteConfig.templates : [];
+            const editId = document.getElementById('editTemplateId').value;
+            const item = {
+                id: editId || ('tpl-' + Date.now()),
+                title: document.getElementById('tTitle').value.trim(),
+                category: document.getElementById('tCategory').value,
+                format: document.getElementById('tFormat').value.trim(),
+                price: document.getElementById('tPrice').value.trim(),
+                thumbnail: document.getElementById('tThumb').value.trim(),
+                url: document.getElementById('tUrl').value.trim(),
+                description: document.getElementById('tDesc').value.trim()
+            };
+            if (!item.title || !item.url) return;
+
+            if (editId) {
+                const idx = siteConfig.templates.findIndex(t => t.id === editId);
+                if (idx !== -1) siteConfig.templates[idx] = item;
+                showToast('Template updated!');
+            } else {
+                siteConfig.templates.unshift(item);
+                showToast('Template added!');
+            }
+
+            persistAllData();
+            resetTemplateForm();
+            renderAdminTemplates();
+            renderTemplates();
+        }
+
+        function editTemplateItem(id) {
+            const tpl = (siteConfig.templates || []).find(t => t.id === id);
+            if (!tpl) return;
+            document.getElementById('editTemplateId').value = tpl.id;
+            document.getElementById('tTitle').value = tpl.title;
+            document.getElementById('tCategory').value = tpl.category || 'Video Templates';
+            document.getElementById('tFormat').value = tpl.format || '';
+            document.getElementById('tPrice').value = tpl.price || '';
+            document.getElementById('tThumb').value = tpl.thumbnail || '';
+            document.getElementById('tUrl').value = tpl.url || '';
+            document.getElementById('tDesc').value = tpl.description || '';
+            document.getElementById('tplFormHeading').textContent = 'Edit Template';
+            document.getElementById('tplSubmitBtnText').textContent = 'Update Template';
+            document.getElementById('cancelTplEditBtn').classList.remove('hidden');
+        }
+
+        function deleteTemplateItem(id) {
+            if (!isAdminUnlocked()) return;
+            askConfirmation('Delete Template?', 'Remove this template from the showcase?', () => {
+                siteConfig.templates = (siteConfig.templates || []).filter(t => t.id !== id);
+                persistAllData();
+                renderAdminTemplates();
+                renderTemplates();
+                showToast('Template deleted.');
+            });
+        }
+
+        function resetTemplateForm() {
+            document.getElementById('templateForm').reset();
+            document.getElementById('editTemplateId').value = '';
+            document.getElementById('tplFormHeading').textContent = 'Add Video / Thumbnail / Graphic Design Template';
+            document.getElementById('tplSubmitBtnText').textContent = 'Save Template';
+            document.getElementById('cancelTplEditBtn').classList.add('hidden');
+        }
+
+        function renderAdminTemplates() {
+            const list = document.getElementById('adminTemplateList');
+            const items = Array.isArray(siteConfig.templates) ? siteConfig.templates : [];
+            document.getElementById('templateCount').textContent = items.length;
+            if (!items.length) {
+                list.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4">No templates added yet.</p>`;
+                return;
+            }
+            list.innerHTML = items.map(t => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-white truncate">${escapeHtml(t.title)}</div>
+                        <div class="text-[11px] text-amber-400">${escapeHtml(t.category)} • ${escapeHtml(t.format || 'Asset')} ${t.price ? '• ' + escapeHtml(t.price) : ''}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="editTemplateItem('${t.id}')" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-amber-500 hover:text-black text-zinc-200 flex items-center justify-center transition" title="Edit">
+                            <i class="fa-solid fa-pen text-xs"></i>
+                        </button>
+                        <button type="button" onclick="deleteTemplateItem('${t.id}')" class="w-8 h-8 rounded-lg bg-red-500/15 hover:bg-red-500 text-red-400 hover:text-white flex items-center justify-center transition" title="Delete">
+                            <i class="fa-solid fa-trash text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
         }
 
         function saveContactFooterSettings(event) {
@@ -1729,6 +2492,7 @@
         function editProject(id) {
             const p = projects.find(item => item.id === id);
             if (!p) return;
+            syncCategoryControls();
             document.getElementById('editProjectId').value = p.id;
             document.getElementById('pTitle').value = p.title;
             document.getElementById('pCategory').value = p.category;
@@ -1790,11 +2554,11 @@
             const exportConfig = { ...siteConfig, dataVersion: 'export-' + Date.now() };
             const clone = document.documentElement.cloneNode(true);
 
-            ['playerModal', 'adminModal', 'pinModal', 'confirmModal', 'profilePreviewModal'].forEach(id => {
+            ['playerModal', 'templatePreviewModal', 'adminModal', 'pinModal', 'confirmModal', 'profilePreviewModal'].forEach(id => {
                 const el = clone.querySelector('#' + id);
                 if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
             });
-            ['navAdminBtn', 'navLockBtn', 'sectionAddVideoBtn'].forEach(id => {
+            ['navAdminBtn', 'navLockBtn', 'sectionAddVideoBtn', 'sectionAddTemplateBtn'].forEach(id => {
                 const el = clone.querySelector('#' + id);
                 if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
             });
